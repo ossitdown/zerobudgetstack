@@ -50,7 +50,7 @@ def page(title, desc, body, path, og_image=None):
     og = f'<meta property="og:image" content="{SITE}/{og_image}">' if og_image else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{SITE}/{path}">
+<meta name="p:domain_verify" content="{CFG.get('pinterest_verify','')}"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">{og}
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">
 <style>{CSS}</style></head><body>
