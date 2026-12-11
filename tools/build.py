@@ -107,17 +107,17 @@ def page(title, desc, body, path, og_image=None):
 <main>{body}</main>
 <footer><div class="wrap"><div><strong style="color:#fff">{NAME}</strong><br>Honest guides for starting online with no budget.</div><div style="max-width:520px">{DISCLOSURE} <a href="{SITE}/disclosure.html">Read more</a></div><div>© {datetime.now().year} {NAME}</div></div></footer></body></html>"""
 
-def cta(label):
-    return (f'<div class="ctabox"><div><strong>{html.escape(label)}</strong><span>Free plan · no credit card needed</span></div>'
-            f'<a class="btn btn-green" href="{html.escape(AFF)}" rel="sponsored nofollow noopener" target="_blank">{html.escape(label)} →</a></div>')
+def cta(label, link=None, note="Free plan · no credit card needed"):
+    return (f'<div class="ctabox"><div><strong>{html.escape(label)}</strong><span>{html.escape(note)}</span></div>'
+            f'<a class="btn btn-green" href="{html.escape(link or AFF)}" rel="sponsored nofollow noopener" target="_blank">{html.escape(label)} →</a></div>')
 
-def render_body(blocks):
+def render_body(blocks, link=None, note=None):
     out = []
     for kind, val in blocks:
         if kind == "p": out.append(f"<p>{html.escape(val)}</p>")
         elif kind == "h2": out.append(f"<h2>{html.escape(val)}</h2>")
         elif kind in ("ul", "ol"): out.append(f"<{kind}>" + "".join(f"<li>{html.escape(i)}</li>" for i in val) + f"</{kind}>")
-        elif kind == "cta": out.append(cta(val))
+        elif kind == "cta": out.append(cta(val, link, note) if note else cta(val, link))
         elif kind == "pros": out.append('<div class="pc"><div><h3>✅ Pros</h3><ul>' + "".join(f"<li>{html.escape(i)}</li>" for i in val) + "</ul></div>")
         elif kind == "cons": out.append('<div class="con"><h3>⚠️ Cons</h3><ul>' + "".join(f"<li>{html.escape(i)}</li>" for i in val) + "</ul></div></div>")
     return "\n".join(out)
@@ -189,10 +189,10 @@ def main():
         body = (f'<div class="ahero"><div class="wrap"><div class="crumbs"><a href="{SITE}/">Home</a> / {E(a.get("tag", "Guide"))}</div>'
                 f'<h1>{E(a["title"])}</h1><p class="lede">{E(a["description"])}</p>'
                 f'<div class="meta"><span>Updated {a["date"]}</span><span>· {mins} min read</span></div></div></div>'
-                f'<div class="wrap layout"><article class="content"><p class="disc">{DISCLOSURE}</p>{render_body(a["body"])}</article>'
+                f'<div class="wrap layout"><article class="content"><p class="disc">{DISCLOSURE}</p>{render_body(a["body"], a.get("aff"), a.get("cta_note"))}</article>'
                 f'<aside><div class="sticky"><img src="{SITE}/{a["_img"]}" alt="{E(a["title"])}">'
-                f'<div class="side"><h3>Start free today</h3><p>Build your page, email list and first offer on systeme.io\'s free plan. No credit card needed.</p>'
-                f'<a class="btn btn-green" href="{E(AFF)}" rel="sponsored nofollow noopener" target="_blank">Try it free →</a></div></div></aside></div>'
+                f'<div class="side"><h3>{E(a.get("side_title", "Start free today"))}</h3><p>{E(a.get("side_text", "Build your page, email list and first offer on systeme.io's free plan. No credit card needed."))}</p>'
+                f'<a class="btn btn-green" href="{E(a.get("aff") or AFF)}" rel="sponsored nofollow noopener" target="_blank">{E(a.get("side_btn", "Try it free →"))}</a></div></div></aside></div>'
                 + (f'<div class="wrap related"><div class="sec-head"><div><span class="kicker">Keep reading</span><h2>More free guides</h2></div></div>'
                    f'<div class="grid">{"".join(card(x) for x in others)}</div></div>' if others else ""))
         open(os.path.join(OUT, a["slug"] + ".html"), "w").write(page(a["title"], a["description"], body, a["slug"] + ".html", a["_img"]))
