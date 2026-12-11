@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "start-online-business-with-zero-dollars",
+    "date": "2026-12-11",
+    "title": "How to Start an Online Business With $0 (Using a Free All-in-One Tool)",
+    "description": "No budget? You can still build a landing page, email list and simple funnel for free. Here's the exact zero-cost setup.",
+    "pins": [
+      {"headline": "Start an Online Business With $0", "sub": "The free tool setup that needs no credit card", "theme": "green"},
+      {"headline": "No Money? Build Your Funnel Free", "sub": "Landing page + email list + course, $0", "theme": "dark"}
+    ],
+    "keywords": "start online business with no money, side hustle ideas, free business tools, make money online",
+    "body": [
+      ["p", "Most \"start a business\" advice quietly assumes you have a budget for hosting, an email tool, a page builder and a course platform. Stack those up and you're paying every month before you've made a single sale."],
+      ["p", "If your budget is genuinely zero, the smarter move is one all-in-one tool with a real free plan, then upgrade only once money is coming in."],
+      ["h2", "The tool: systeme.io's free plan"],
+      ["p", "systeme.io bundles the pieces a small online business needs in one account. According to its pricing page, the free plan includes:"],
+      ["ul", ["2,000 contacts", "3 sales funnels", "1 blog", "1 course", "1 custom domain", "Unlimited email sends", "0% transaction fees on every plan", "No credit card needed, and the plan doesn't expire"]],
+      ["cta", "Create your free systeme.io account"],
+      ["h2", "A simple $0 launch plan"],
+      ["ol", ["Pick one small problem you can help with (a checklist, a template, a short course).", "Build a free landing page in systeme.io that offers a freebie in exchange for an email.", "Write 3 welcome emails that teach something useful and introduce your offer.", "Share the landing page where your audience already is: Pinterest, Facebook groups, YouTube.", "Upgrade only when you outgrow the free limits."]],
+      ["h2", "Honest pros and cons"],
+      ["pros", ["Free plan covers pages, email and a course in one place", "No card required to start", "Paid plans start at $17/month if you need more"]],
+      ["cons", ["Free plan limits: 3 funnels, 1 course, 1 automation rule", "Design flexibility is lower than a custom-built site", "You still need to create the content and the traffic"]],
+      ["p", "Prices and limits change, so always check the current plan details on systeme.io before you decide."],
+      ["cta", "Try systeme.io free"]
+    ]
+  },
+  {
+    "slug": "free-tools-to-launch-a-side-hustle",
+    "date": "2026-12-11",
+    "title": "5 Free Tools to Launch a Side Hustle When You Have No Budget",
+    "description": "A zero-cost toolkit for your first online side hustle: pages, email, design, a website and free traffic.",
+    "pins": [
+      {"headline": "5 Free Tools for Your Side Hustle", "sub": "Launch with zero budget", "theme": "cream"},
+      {"headline": "Side Hustle Toolkit: $0", "sub": "Pages, email, design and traffic, all free", "theme": "green"}
+    ],
+    "keywords": "free side hustle tools, side hustle with no money, free tools for small business, online business tools",
+    "body": [
+      ["p", "You don't need to spend money to test a side hustle idea. These five tools all have free options that are enough to get your first customers."],
+      ["h2", "1. systeme.io: pages, email and courses"],
+      ["p", "The free plan includes 2,000 contacts, 3 sales funnels, a blog, a course and unlimited email sends, with no credit card required. It replaces three or four separate paid tools at the start."],
+      ["cta", "Get systeme.io free"],
+      ["h2", "2. Canva (free plan): graphics"],
+      ["p", "Make Pinterest pins, social posts and simple product mockups. The free plan is enough for most beginners."],
+      ["h2", "3. Pinterest business account: free traffic"],
+      ["p", "Pinterest works like a visual search engine. Pins can keep sending visitors for months, and a business account is free and gives you analytics."],
+      ["h2", "4. Google Sheets: tracking"],
+      ["p", "Track leads, sales and content ideas in a free spreadsheet before you pay for any CRM."],
+      ["h2", "5. GitHub Pages: a free website"],
+      ["p", "If you're comfortable with a bit of HTML, GitHub Pages hosts a simple static site for free."],
+      ["h2", "Where to start"],
+      ["p", "If you only set up one thing today, make it a landing page and email list. Everything else can wait."],
+      ["cta", "Start your free systeme.io account"]
+    ]
+  },
+  {
+    "slug": "systeme-io-free-vs-paid-plans",
+    "date": "2026-12-11",
+    "title": "systeme.io Free vs Paid: When Is It Worth Upgrading?",
+    "description": "What you get on the free plan, what the paid plans cost, and the signs it's time to upgrade.",
+    "pins": [
+      {"headline": "systeme.io Free vs Paid", "sub": "When upgrading actually makes sense", "theme": "dark"},
+      {"headline": "Free Plan or $17/mo?", "sub": "An honest systeme.io plan breakdown", "theme": "cream"}
+    ],
+    "keywords": "systeme.io review, systeme.io pricing, systeme.io free plan, best funnel builder for beginners",
+    "body": [
+      ["p", "systeme.io is unusual because its free plan is genuinely usable. Here's how to decide whether you need more."],
+      ["h2", "What the free plan includes"],
+      ["ul", ["2,000 contacts", "3 sales funnels", "1 blog and 1 course", "1 custom domain", "Unlimited email sends", "1 automation rule and 1 email campaign"]],
+      ["h2", "Paid plans (monthly)"],
+      ["ul", ["Startup: $17/month", "Webinar: $47/month", "Unlimited: $97/month", "Annual billing advertises 2 months free"]],
+      ["p", "Prices were taken from systeme.io's pricing page in December 2026. Check the live page for current pricing."],
+      ["h2", "Signs it's time to upgrade"],
+      ["ol", ["You're close to 2,000 contacts.", "You need more than 3 funnels or more than 1 course.", "You need more automation than one rule allows.", "Your income already covers the monthly cost."]],
+      ["h2", "Bottom line"],
+      ["p", "Start free. Upgrade when the limits are actually holding back sales, not before."],
+      ["cta", "Open a free systeme.io account"]
+    ]
+  }
+]
