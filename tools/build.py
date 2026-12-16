@@ -98,7 +98,7 @@ def page(title, desc, body, path, og_image=None):
     og = f'<meta property="og:image" content="{SITE}/{og_image}">' if og_image else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
-<meta name="p:domain_verify" content="{CFG.get('pinterest_verify','')}"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{SITE}/{path}">
+<meta name="p:domain_verify" content="{CFG.get('pinterest_verify','')}"><meta name="google-site-verification" content="{CFG.get('google_verify','')}"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">{og}
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/feed.xml">{FONTS}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f5132'/><text x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='%23b7f5c8' text-anchor='middle'>$0</text></svg>">
@@ -161,6 +161,8 @@ def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "pins"))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    gv = CFG.get("google_verify_file")
+    if gv: open(os.path.join(OUT, gv), "w").write(f"google-site-verification: {gv}")
     arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
     rows, start = [], datetime.strptime(CFG["first_publish_date"], "%Y-%m-%d")
     pin_i = 0
@@ -227,6 +229,9 @@ def main():
                     f'<enclosure url="{SITE}/pins/{a["slug"]}-1.png" type="image/png" length="0"/></item>' for a in arts)
     open(os.path.join(OUT, "feed.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}</title>'
         f"<link>{SITE}/</link><description>{html.escape(CFG['tagline'])}</description>{items}</channel></rss>")
+    urls = [f"{SITE}/"] + [f"{SITE}/{a['slug']}.html" for a in arts] + [f"{SITE}/disclosure.html"]
+    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
     with open(os.path.join(ROOT, "pinterest-bulk-upload.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     print(f"Built {len(arts)} articles, {len(rows)} pins -> {OUT}")
